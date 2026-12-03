@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b70">
+  <title>Descomplica Gabarito</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Descomplica Gabarito início">
+      <span class="brand-mark">✓</span>
+      <span><strong>DESCOMPLICA</strong><small>GABARITO</small></span>
+    </a>
+    <span class="top-note">Correção inteligente de avaliações</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <button class="nav-btn active" data-view="dashboard"><span>▦</span> Visão geral</button>
+      <button class="nav-btn" data-view="setup"><span>＋</span> Nova avaliação</button>
+      <button class="nav-btn" data-view="students"><span>♙</span> Alunos e respostas</button>
+      <button class="nav-btn" data-view="results"><span>▤</span> Resultados</button>
+      <div class="side-bottom">
+        <div class="privacy"><span class="privacy-dot"></span><div><b>Dados locais</b><small>Salvos neste navegador</small></div></div>
+        <button id="backupBtn" class="side-link">↓ Fazer backup</button>
+        <label class="side-link import-label">↑ Restaurar backup<input id="restoreInput" type="file" accept="application/json"></label>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="view-dashboard" class="view active">
+        <div class="page-heading">
+          <div><p class="eyebrow">PAINEL DO PROFESSOR</p><h1>Olá, professor!</h1><p class="muted">Organize suas avaliações e acompanhe o desempenho das turmas.</p></div>
+          <button class="primary" data-go="setup">＋ Criar avaliação</button>
+        </div>
+        <div class="stats">
+          <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>AVALIAÇÕES</small><strong id="statAssessments">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon green">♙</span><div><small>ALUNOS CADASTRADOS</small><strong id="statStudents">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon amber">★</span><div><small>MÉDIA GERAL</small><strong id="statAverage">—</strong></div></article>
+        </div>
+        <div class="section-heading"><div><h2>Minhas avaliações</h2><p class="muted">Selecione uma avaliação para lançar respostas ou consultar resultados.</p></div></div>
+        <div id="assessmentList" class="assessment-list"></div>
+      </section>
+
+      <section id="view-setup" class="view">
+        <div class="page-heading"><div><p class="eyebrow">CONFIGURAÇÃO</p><h1>Nova avaliação</h1><p class="muted">Defina os dados da prova e informe o gabarito oficial.</p></div></div>
+        <form id="assessmentForm" class="panel">
+          <div class="form-grid">
+            <label>Nome da avaliação<input id="assessmentName" required placeholder="Ex.: Avaliação do 1º bimestre"></label>
+            <label>Nome do professor<input id="teacher" placeholder="Ex.: Professor Everton Dias"></label>
+            <label>Nome da escola<input id="school" required placeholder="Nome da instituição"></label>
+            <label>Disciplina<input id="subject" required placeholder="Ex.: Matemática"></label>
+            <label>Série<input id="grade" required placeholder="Ex.: 2ª série do Ensino Médio"></label>
+            <label>Turma<input id="className" required placeholder="Ex.: 2º A"></label>
+            <label>Data da avaliação<input id="assessmentDate" type="date"></label>
+            <label>Quantidade de questões<input id="questionCount" type="number" min="1" max="100" value="10" required></label>
+          </div>
+          <div class="divider"></div>
+          <div class="section-heading compact"><div><h2>Gabarito oficial</h2><p class="muted">Escolha a alternativa correta de cada questão.</p></div><span id="questionCounter" class="counter">10 questões</span></div>
+          <div id="answerKeyGrid" class="key-grid"></div>
+          <div class="form-actions"><button type="reset" class="secondary">Limpar formulário</button><button type="submit" class="primary">Salvar avaliação</button></div>
+        </form>
+      </section>
+
+      <section id="view-students" class="view">
+        <div class="page-heading"><div><p class="eyebrow">LANÇAMENTO</p><h1>Alunos e respostas</h1><p class="muted">Escolha uma avaliação e registre as respostas de cada estudante.</p></div></div>
+        <div class="panel">
+          <label class="field-inline">Avaliação<select id="studentAssessmentSelect"><option value="">Selecione uma avaliação</option></select></label>
+          <div id="studentEntryArea" class="empty-state">Crie ou selecione uma avaliação para começar.</div>
+        </div>
+      </section>
+
+      <section id="view-results" class="view">
+        <div class="page-heading"><div><p class="eyebrow">DESEMPENHO</p><h1>Resultados</h1><p class="muted">Consulte notas, acertos e estatísticas da avaliação.</p></div></div>
+        <div class="panel">
+          <label class="field-inline">Avaliação<select id="resultsAssessmentSelect"><option value="">Selecione uma avaliação</option></select></label>
+          <div id="resultsArea" class="empty-state">Selecione uma avaliação para visualizar os resultados.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
